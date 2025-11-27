@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://byusmc4bbsspo"]
+
+[ext_resource type="Script" uid="uid://cayvhe5eu52sj" path="res://scripts/merging_body.gd" id="1_2lais"]
+[ext_resource type="Texture2D" uid="uid://wvh22o1ouhjy" path="res://assets/Animals/Chicken_Egg/Egg_Spritesheet.png" id="2_u4j5u"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_61vyd"]
+size = Vector2(8, 9)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0cydu"]
+size = Vector2(6, 7)
+
+[node name="ChickEgg" type="RigidBody2D" node_paths=PackedStringArray("merge_collision")]
+script = ExtResource("1_2lais")
+merge_collision = NodePath("MergeArea")
+group = "egg"
+
+[node name="MergeArea" type="Area2D" parent="."]
+
+[node name="MergeCollision" type="CollisionShape2D" parent="MergeArea"]
+position = Vector2(4, 3.5)
+shape = SubResource("RectangleShape2D_61vyd")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(4, 4)
+texture = ExtResource("2_u4j5u")
+region_enabled = true
+region_rect = Rect2(4, 6, 8, 8)
+
+[node name="BounceCollision" type="CollisionShape2D" parent="."]
+position = Vector2(4, 3.5)
+shape = SubResource("RectangleShape2D_0cydu")

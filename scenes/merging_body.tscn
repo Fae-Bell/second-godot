@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://8wacdoayj8w6"]
+
+[ext_resource type="Script" uid="uid://cayvhe5eu52sj" path="res://scripts/merging_body.gd" id="1_w3uxg"]
+
+[node name="MergingBody" type="Node"]
+script = ExtResource("1_w3uxg")
